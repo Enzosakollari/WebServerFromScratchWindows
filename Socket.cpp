@@ -14,7 +14,7 @@ HDE::Socket::Socket(int domain, int service,int protocol,int port,u_long interfa
      //not declaring the connection here in the onstuctor since i will be needing this again 
     //here with this function we are not getting an integer but rather a socket object
     sock = socket(domain,service,protocol);
-    connection=connect_network(sock,address);
+    test_connection(sock);
 }
 
 void HDE::Socket::test_connection(int item_to_test){
@@ -38,4 +38,7 @@ int HDE::Socket::get_connection(){
     return connection;
 }
 
-
+//setter functions
+void HDE::Socket::set_connection(int con){
+connection = con;
+}

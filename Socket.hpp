@@ -3,8 +3,9 @@
 
 //will be using windows libraries here since i am doing this in windows
 #include <stdio.h>
-#include <ws2tcpip.h>
+#include <cstdlib>
 #include <winsock2.h>
+#include <ws2tcpip.h>
 namespace HDE
 {
     class Socket{
@@ -14,6 +15,7 @@ namespace HDE
         int connection;
         public:
          Socket(int domain,int service,int protocol,int port,u_long interfaceI);
+         virtual ~Socket() {}
          //the equal 0 is to symbolize that it has no body the return type is void
          //also since this is really my first serious cpp project migt do some explaining for myself
          //cpp doesnt have functions as virtual by default so the compiler uses static dispatch so it calls the method based on the compile time pointer typeand ignores polymorfism
@@ -25,6 +27,8 @@ namespace HDE
          struct sockaddr_in get_address();
          SOCKET get_sock();
          int get_connection();
+         //setter functions
+         void set_connection(int connection);
 
     };
 
